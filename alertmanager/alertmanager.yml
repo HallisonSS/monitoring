@@ -1,0 +1,16 @@
+route:
+  receiver: agent
+  group_by: [alertname, host]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+receivers:
+  - name: agent
+    webhook_configs:
+      - url: http://10.8.0.4:8000/api/webhook/alertmanager     # agent-api no compute (wg0). TROQUE o IP.
+        send_resolved: true
+        max_alerts: 50
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /etc/alertmanager/webhook_token
